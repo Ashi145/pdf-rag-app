@@ -22,9 +22,15 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = FastAPI(title="PDF RAG API")
 
+
+@app.get("/")
+def health_check():
+    return {"status": "ok"}
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
